@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>One step count's journey · 3.1 Data in 4.4 Health · Digital Society in 3D</title>
+<meta name="description" content="IB Digital Society 3D textbook: follow one step count through a seven-stage health-data system, and see how a problem at one stage changes a decision at the end.">
+<link rel="preload" href="../../engine/fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../engine/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../engine/theme.css">
+<link rel="stylesheet" href="chapter.css">
+<script type="importmap">
+{ "imports": {
+  "three": "../../engine/vendor/three/three.module.min.js",
+  "three/addons/": "../../engine/vendor/three/addons/"
+} }
+</script>
+</head>
+<body>
+<a class="skip" href="#text">Skip to the chapter text</a>
+
+<header class="bar">
+  <button data-open-chapters aria-label="Open the chapter list">☰ Chapters</button>
+  <span class="book">Digital Society in 3D</span>
+  <span class="crumb">3.1 Data · 4.4 Health › One step count's journey</span>
+  <span class="spacer"></span>
+  <span class="teacher-badge" hidden>Teacher mode</span>
+  <button data-motion aria-pressed="true">Motion: on</button>
+  <div class="progress" aria-hidden="true"><i></i></div>
+</header>
+
+<aside class="drawer" aria-hidden="true" aria-label="Chapters">
+  <button class="close chip-btn" style="color:var(--ink);border-color:#cfc8bb">Close</button>
+  <h2>Chapters</h2>
+  <p style="font-size:16px;color:var(--ink-3)">IB Digital Society (SL)</p>
+  <ol></ol>
+</aside>
+<div class="scrim"></div>
+
+<div class="stage" id="stage" role="img" aria-label="A 3D tabletop model of a health-data system: seven stations joined by a glass track, from a person walking to a dashboard and the people who act on it."></div>
+<img class="fallback-img" id="fallback" alt="" src="fallback/hook.jpg">
+<div class="webgl-msg">3D is off on this computer, so you are seeing pictures of each view instead. Everything else in the chapter works the same.</div>
+<div class="stage-tools" id="stageTools">
+  <button id="resetView" title="Put the camera back to this step's view">Reset view</button>
+  <button id="zoomIn" aria-label="Zoom in">+</button>
+  <button id="zoomOut" aria-label="Zoom out">−</button>
+</div>
+<ol class="stage-legend" id="legend" aria-hidden="true">
+  <li data-s="1">Sensor</li><li data-s="2">Record</li><li data-s="3">Stored</li><li data-s="4">Shared</li><li data-s="5">Combined</li><li data-s="6">Dashboard</li><li data-s="7">Decision</li>
+</ol>
+
+<main id="text">
+  <!-- ===================== HOOK + STORY ===================== -->
+  <div class="story stage-region">
+    <section class="hook" data-step="hook" data-jump="Start" id="start">
+      <div class="inner">
+        <div class="eyebrow">3.1 Data · 4.4 Health · Systems</div>
+        <h1>One step count's journey</h1>
+        <p class="q">Your phone has been counting your steps since the day you set it up. Nobody asked you. <b style="color:#fff">Where does that number go, and who acts on it?</b></p>
+        <div class="scroll-cue"><i></i> Scroll to follow one step count</div>
+      </div>
+    </section>
+
+    <div class="col">
+      <section class="step" data-step="s1" id="s1" data-jump="1 Sensor">
+        <div class="card">
+          <div class="kicker"><span class="n">1</span> Stage 1 · The sensor</div>
+          <h2>Your phone never sees a step</h2>
+          <p>It has an <a class="term" href="#kw-accelerometer">accelerometer</a>, a tiny <a class="term" href="#kw-sensor">sensor</a> that feels the phone shake about <b class="num">50</b> times a second. Each footfall makes a bump.</p>
+          <p>The counter's code calls a bump a step only if it rises above a <a class="term" href="#kw-threshold">threshold</a> (the amber line). Watch the counter: <b class="num" id="s1count">0</b> steps.</p>
+          <p class="cause"><b>Cause → effect:</b> the "step count" is a guess made by code from shaking. Change the code and the same walk gives a different number.</p>
+        </div>
+      </section>
+
+      <section class="step" data-step="s2" id="s2" data-jump="2 Record">
+        <div class="card">
+          <div class="kicker"><span class="n">2</span> Stage 2 · The record</div>
+          <h2>A number becomes a record</h2>
+          <p>At midnight the day's total is saved as a <a class="term" href="#kw-record">record</a>: a row with named <a class="term" href="#kw-field">fields</a>. One field is an <a class="term" href="#kw-identifier">identifier</a> (the device ID) that ties the number to you.</p>
+          <p>This is <a class="term" href="#kw-personal">personal data</a>: it is about one person who can be identified. It is also <a class="term" href="#kw-passive">passively collected</a>: you didn't type it in.</p>
+          <p class="cause"><b>Cause → effect:</b> once the number sits next to an identifier, it can follow you through the system.</p>
+        </div>
+      </section>
+
+      <section class="step" data-step="s3" id="s3" data-jump="3–4 Stored, shared">
+        <div class="card">
+          <div class="kicker"><span class="n">3</span> Stages 3 and 4 · Stored, then shared</div>
+          <h2>From your pocket to the cloud</h2>
+          <p>The record is <b>stored</b> in the phone's health app. When the phone has a connection it <a class="term" href="#kw-sync">syncs</a>: it copies new records to the company's servers, <a class="term" href="#kw-cloud">the cloud</a>. A health program you joined can then receive a copy.</p>
+          <p>The cloud only knows what the last sync sent. If syncing stops, the old record stays there, looking current.</p>
+          <p class="cause"><b>Cause → effect:</b> copies in many places → many places where the data can be used, go out of date, or leak.</p>
+        </div>
+      </section>
+
+      <section class="step" data-step="s4" id="s4" data-jump="5 Combined">
+        <div class="card">
+          <div class="kicker"><span class="n">5</span> Stage 5 · Many become one</div>
+          <h2>1,200 records, four numbers</h2>
+          <p>Bellwater's health team (a made-up Nova Scotia town) combines everyone's records. This is <a class="term" href="#kw-aggregation">aggregation</a>: 1,200 personal records become one <a class="term" href="#kw-aggregate">aggregate</a> number per neighbourhood, the average daily steps.</p>
+          <div class="stat-row" id="s4stats"></div>
+          <p class="cause"><b>Cause → effect:</b> aggregation shows patterns no single record can, and hides the person behind each one.</p>
+        </div>
+      </section>
+
+      <section class="step" data-step="s5" id="s5" data-jump="5 The trap">
+        <div class="card">
+          <div class="kicker"><span class="n">5</span> Stage 5 · The trap</div>
+          <h2>A group of one is a person</h2>
+          <p>Now split each neighbourhood by age band and device: <b class="num">40</b> smaller groups. The bar heights show <b>how many people</b> are in each group.</p>
+          <p>One group, Harbourfront · 80+ · wristband, holds <b>one</b> person. Their "average" is their own step count, and neighbours could guess who it is. That is <a class="term" href="#kw-reid">re-identification</a>.</p>
+          <div class="trap"><b>Trap:</b> "aggregate means anonymous." Not when the group is small. Canada's health-data institute (CIHI) usually hides results built from groups of 1 to 4 people for this reason: the <a class="term" href="#kw-smallrule">small-group rule</a>.</div>
+        </div>
+      </section>
+
+      <section class="step" data-step="s6" id="s6" data-jump="6–7 Decision">
+        <div class="card">
+          <div class="kicker"><span class="n">6</span> Stages 6 and 7 · Dashboard → decision</div>
+          <h2>Somebody acts on the number</h2>
+          <p>The averages go onto a <a class="term" href="#kw-dashboard">dashboard</a>. Bellwater can fund <b>one</b> new walking program, so the health team picks the neighbourhood that walks least: <b id="s6pick">Lighthouse Hill</b>.</p>
+          <p>Your step count, plus 1,199 others, has just moved money and staff. That is why each stage before this one matters.</p>
+          <p class="cause"><b>Systems idea:</b> seven connected parts. A problem at any stage travels, unseen, all the way to this decision.</p>
+        </div>
+      </section>
+
+      <!-- See it used -->
+      <section class="step" data-step="ex1" id="ex1" data-jump="Seen: one record">
+        <div class="card case">
+          <img class="case-art" src="art/case-records.jpg" alt="" onerror="this.remove()">
+          <div class="kicker" style="color:var(--teal-ink)">Seen in the world · 1 of 3</div>
+          <h2>Nova Scotia's One Person One Record</h2>
+          <p>Since December 2025, Nova Scotia's health authorities have been moving hospitals onto one shared electronic health record, so each patient has a single record that every care team opens.</p>
+          <p class="cause"><b>Because</b> every stage now reads the same record, a correction reaches every care team at once, and so does a mistake.</p>
+        </div>
+      </section>
+      <section class="step" data-step="ex2" id="ex2" data-jump="Seen: re-identification">
+        <div class="card case">
+          <img class="case-art" src="art/case-reidentify.jpg" alt="" onerror="this.remove()">
+          <div class="kicker" style="color:var(--teal-ink)">Seen in the world · 2 of 3</div>
+          <h2>Three columns can name you</h2>
+          <p>Can a postal (ZIP) code, gender and full birth date single out a person in the United States? One study of the 1990 US census estimated <b>87%</b> of people. A later check found about <b>61%</b> (1990) and <b>63%</b> (2000). Either way, most people could be singled out.</p>
+          <p class="cause"><b>Because</b> tables with names removed still held those three columns, "anonymous" health records could be matched back to people.</p>
+        </div>
+      </section>
+      <section class="step" data-step="ex3" id="ex3" data-jump="Seen: slow steps">
+        <div class="card case">
+          <img class="case-art" src="art/case-slow-walk.jpg" alt="" onerror="this.remove()">
+          <div class="kicker" style="color:var(--teal-ink)">Seen in the world · 3 of 3</div>
+          <h2>Wrist trackers and slow walking</h2>
+          <p>Studies testing step counters on treadmills found that devices worn on the wrist are the least accurate, and that every type does worst at slow walking speeds.</p>
+          <p class="cause"><b>Because</b> a slow walker's arm swings less, the bumps are smaller, so more of them stay under the threshold. The data is weakest for the people who walk slowest.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ===================== SIMULATION: NOTICE ===================== -->
+  <div class="story stage-region">
+    <div class="col">
+      <section class="step sim-step" data-step="notice" id="notice" data-jump="Simulation: notice">
+        <div class="card sim-card">
+          <div class="kicker">Simulation · Notice what happens</div>
+          <h2 class="sim-title">Break one stage, watch the decision</h2>
+          <div class="prompt" id="nPrompt"></div>
+          <div class="ctl">
+            <label for="faultSel">Live control: <b>where the problem enters</b></label>
+            <select id="faultSel" class="cut-sel"></select>
+          </div>
+          <div class="readouts" id="ro1"></div>
+          <p class="because" id="bc1" aria-live="polite"></p>
+          <details class="locked-list"><summary>Locked: the town sets these</summary><div class="locks">
+            <span class="lock">1,200 residents</span><span class="lock">4 neighbourhoods</span><span class="lock">date: 5 Jan 2027</span><span class="lock">rule: lowest average gets the program</span><span class="lock">small groups: 1–4 hidden</span>
+          </div></details>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ===================== CHECK YOURSELF ===================== -->
+  <section class="paper gate locked" data-gate="quiz" id="check" data-jump="Check yourself">
+    <div class="wrap gated">
+      <div class="section-kicker">Check yourself · from memory</div>
+      <h2>Six questions</h2>
+      <p class="lead">No peeking at the cards above. A wrong answer tells you why, and you can try again. You'll copy your answers into the Google Form at the end.</p>
+      <div class="quiz" id="quiz"></div>
+    </div>
+    <div class="lock-msg"><span>Answer the three Notice prompts above to unlock</span></div>
+  </section>
+
+  <!-- ===================== YOUR TURN: DASHBOARD BUILDER ===================== -->
+  <section class="paper apply gate locked" data-gate="apply" id="apply" data-jump="Your turn">
+    <div class="wrap gated">
+      <div class="section-kicker">Your turn · Use the real tool</div>
+      <h2>You are Bellwater's data analyst</h2>
+      <p class="lead">Health teams build dashboards in tools like this one. The town's data has the real problems from the simulation: some Lighthouse Hill records stopped syncing in August. Meet each goal, then <b>Publish</b>. Every published view is saved to your portfolio.</p>
+      <div class="goals" role="tablist" id="goals"></div>
+      <p class="goal-text" id="goalText"></p>
+
+      <div class="bi" role="group" aria-label="Dashboard builder (demo)">
+        <div class="bi-top"><i></i><i></i><i></i><span>Bellwater Health · Dashboard builder</span><span class="bi-demo">demo data</span></div>
+        <div class="bi-body">
+          <form class="bi-side" id="biForm" onsubmit="return false">
+            <div class="bi-field locked-field"><span class="bi-k">Measure</span><span class="bi-v">Average daily steps · 5 Jan 2027</span></div>
+            <fieldset><legend>Break down by</legend>
+              <label><input type="radio" name="by" value="hood" checked> Neighbourhood</label>
+              <label><input type="radio" name="by" value="hood,age"> Neighbourhood + age band</label>
+              <label><input type="radio" name="by" value="hood,age,device"> Neighbourhood + age + device</label>
+            </fieldset>
+            <fieldset><legend>Records to include</legend>
+              <label><input type="radio" name="rec" value="all" checked> All records in the cloud</label>
+              <label><input type="radio" name="rec" value="current"> Only synced in the last 7 days</label>
+            </fieldset>
+            <fieldset><legend>Small-group rule</legend>
+              <label><input type="radio" name="rule" value="hide" checked> Hide groups of 1–4 people</label>
+              <label><input type="radio" name="rule" value="show"> Show every group</label>
+            </fieldset>
+            <button class="btn blue" id="publish" type="button">Publish view</button>
+            <p class="small" id="pubNote" aria-live="polite"></p>
+          </form>
+          <div class="bi-main">
+            <div class="bi-head"><h3 id="chartTitle">Average daily steps by neighbourhood</h3>
+              <button class="chip" id="tableToggle" type="button" aria-pressed="false">Table view</button></div>
+            <div class="chart" id="chart"></div>
+            <div class="bi-table" id="chartTable" hidden></div>
+          </div>
+          <aside class="bi-checks" id="checks" aria-live="polite"></aside>
+        </div>
+      </div>
+    </div>
+    <div class="lock-msg"><span>Finish Check yourself to unlock</span></div>
+  </section>
+
+  <!-- ===================== PORTFOLIO + HAND-IN ===================== -->
+  <section class="paper gate locked" data-gate="handin" id="handin" data-jump="Portfolio + hand-in">
+    <div class="wrap gated">
+      <div class="section-kicker">Portfolio + hand-in</div>
+      <h2>Pick your best view for each goal</h2>
+      <p class="lead">Your published views are saved on this computer. Choose one per goal, finish the "because" sentence, then copy the summary into the Google Form. <b>The Form is your hand-in.</b></p>
+      <div class="portfolio" id="portfolio"></div>
+      <div class="handin-box">
+        <h3>Copy this into the Google Form</h3>
+        <pre id="summary" class="summary"></pre>
+        <div class="run-row">
+          <button class="btn" id="copySummary">Copy summary</button>
+          <a class="btn blue" id="formLink" target="_blank" rel="noopener">Open the Google Form ↗</a>
+        </div>
+        <p class="small" id="formNote"></p>
+      </div>
+    </div>
+    <div class="lock-msg"><span>Publish a view that meets all three goals to unlock</span></div>
+  </section>
+
+  <!-- ===================== KEY WORDS ===================== -->
+  <section class="paper key-words" id="words" data-jump="Key words">
+    <div class="wrap">
+      <div class="section-kicker">Key words</div>
+      <h2>Words to own</h2>
+      <div class="glossary" id="glossary"></div>
+      <div class="chapnav">
+        <a class="btn ghost" href="../../../">← All lessons</a>
+        <span class="small" style="align-self:center">Sources and teacher notes: <a href="SOURCES.md">SOURCES.md</a></span>
+        <a class="btn ghost" href="#start">Back to top ↑</a>
+      </div>
+      <p class="small" style="margin-top:18px">Demo data only: Bellwater, its 1,200 residents and every device ID are made up. Never enter your own or anyone else's health data here or in the Form. Practice questions are original practice material, not IB-issued.</p>
+    </div>
+  </section>
+</main>
+
+<script type="module" src="chapter.js"></script>
+</body>
+</html>

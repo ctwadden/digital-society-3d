@@ -41,7 +41,7 @@ initBook({
   chapters: [
     { title: '3.2 Who chose your feed?', href: './', current: true },
     { title: '3.4 How data travels' },
-    { title: '3.1 / 4.4 One step count\'s journey' },
+    { title: '3.1 / 4.4 One step count\'s journey', href: '../4-4-health-data/' },
   ],
   onMotionChange: (off) => { if (stage) stage.reduced.value = off; },
 });
