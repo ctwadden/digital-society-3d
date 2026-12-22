@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Who chose your feed? · 3.2 Algorithms · Digital Society in 3D</title>
+<meta name="description" content="IB Digital Society 3D textbook: follow 12 club posts through a feed-ranking algorithm, replay a real insertion sort, and watch a feedback loop decide which clubs a school gets to see.">
+<link rel="preload" href="../../engine/fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../engine/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../engine/theme.css">
+<link rel="stylesheet" href="../../engine/hybrid.css">
+<link rel="stylesheet" href="chapter.css">
+<script type="importmap">
+{ "imports": {
+  "three": "../../engine/vendor/three/three.module.min.js",
+  "three/addons/": "../../engine/vendor/three/addons/"
+} }
+</script>
+</head>
+<body>
+<a class="skip" href="#text">Skip to the chapter text</a>
+
+<header class="bar">
+  <button data-open-chapters aria-label="Open the chapter list">☰ Chapters</button>
+  <span class="book">Digital Society in 3D</span>
+  <span class="crumb">3.2 Algorithms · Power · Systems › Who chose your feed?</span>
+  <span class="spacer"></span>
+  <span class="teacher-badge" hidden>Teacher mode</span>
+  <button data-quality aria-pressed="true" title="Low quality turns off glow effects for slower computers">Quality: high</button>
+  <button data-motion aria-pressed="true">Motion: on</button>
+  <div class="progress" aria-hidden="true"><i></i></div>
+</header>
+
+<aside class="drawer" aria-hidden="true" aria-label="Chapters">
+  <button class="close chip-btn" style="color:var(--ink);border-color:#cfc8bb">Close</button>
+  <h2>Chapters</h2>
+  <p style="font-size:16px;color:var(--ink-3)">IB Digital Society (SL)</p>
+  <ol></ol>
+</aside>
+<div class="scrim"></div>
+
+<div class="stage" id="stage" role="img" aria-label="A 3D model of a school app's feed: twelve post cards ride a conveyor into a ranking machine, which sends three of them to a phone that a crowd of students looks at."></div>
+<img class="fallback-img" id="fallback" alt="" src="fallback/hook.jpg">
+<div class="webgl-msg">3D is off on this computer, so you are seeing pictures of each view instead. Everything else in the chapter works the same.</div>
+<div class="stage-tools" id="stageTools">
+  <button id="resetView" title="Put the camera back to this step's view">Reset view</button>
+  <button id="zoomIn" aria-label="Zoom in">+</button>
+  <button id="zoomOut" aria-label="Zoom out">−</button>
+</div>
+
+<main id="text">
+  <!-- ===================== HOOK + STORY ===================== -->
+  <div class="story stage-region">
+    <section class="hook" data-step="hook" data-jump="Start" id="start">
+      <div class="inner">
+        <div class="eyebrow">3.2 Algorithms · Concepts: power, systems</div>
+        <h1>Who chose your feed?</h1>
+        <p class="q">Twelve clubs posted today. Your screen shows three. <b style="color:#fff">Who decided which three, and why does it keep being the same ones?</b></p>
+        <div class="scroll-cue"><i></i> Scroll to follow the posts</div>
+      </div>
+    </section>
+
+    <div class="col">
+      <section class="step" data-step="s1" id="s1" data-jump="1 Input → output">
+        <div class="card">
+          <div class="kicker"><span class="n">1</span> An algorithm</div>
+          <h2>Posts in, an order out</h2>
+          <p>An <a class="term" href="#kw-algorithm">algorithm</a> is a set of steps that turns an <a class="term" href="#kw-input">input</a> into an <a class="term" href="#kw-output">output</a>. Bayview Today is a made-up school app. Its feed takes in <b class="num">12</b> club posts plus what happened to each one so far: views, finishes and likes (the amber path).</p>
+          <p>The <a class="term" href="#kw-procedure">procedure</a> inside the machine follows the same steps every time. The output is an <b>order</b>: which post goes in slot 1, slot 2 and slot 3 on the phone (the blue path).</p>
+          <p class="cause"><b>Cause → effect:</b> change the steps and the same 12 posts come out in a different order.</p>
+        </div>
+      </section>
+
+      <section class="step" data-step="s2" id="s2" data-jump="2 Inside the machine">
+        <div class="card">
+          <div class="kicker"><span class="n">2</span> Inside the machine</div>
+          <h2>A loop, a gate and a score</h2>
+          <p>A <a class="term" href="#kw-loop">loop</a> visits each post in turn. First, a <a class="term" href="#kw-conditional">conditional</a>: <b>if</b> a post is older than 10 days, drop it. That is <a class="term" href="#kw-filtering">filtering</a>. An old post from the Yearbook club, 12 days old, stops at the gate, so it never joins today's 12.</p>
+          <p>Every post that passes gets a score, stored in a <a class="term" href="#kw-variable">variable</a>. Here the score is the share of viewers who watched to the end. The numbers now show on each card.</p>
+          <p class="cause"><b>Cause → effect:</b> the code never sees how good a post really is. It only sees what viewers did after the post was shown. Each of those clues is a <a class="term" href="#kw-signal">signal</a>.</p>
+        </div>
+      </section>
+
+      <section class="step" data-step="s3" id="s3" data-jump="3 Sorting">
+        <div class="card">
+          <div class="kicker"><span class="n">3</span> Sorting, step by step</div>
+          <h2>The real insertion sort</h2>
+          <p><a class="term" href="#kw-sorting">Sorting</a> puts the posts in score order, highest first. This is a real insertion sort: pick up the next post, compare it with the posts to its left, and slide each lower one right until the post fits.</p>
+          <div class="sortbox" aria-live="polite">
+            <div><span class="k">Comparisons</span><b class="num" id="cmp">0</b><span class="k">of <span id="cmpT">30</span></span></div>
+            <div><span class="k">Moves</span><b class="num" id="mov">0</b><span class="k">of <span id="movT">19</span></span></div>
+            <div class="sort-btns"><button class="chip" id="sortStep" type="button">Step ▸</button><button class="chip" id="sortPlay" type="button">Replay</button></div>
+          </div>
+          <p class="small" id="sortNow">Amber = the two posts being compared. The lifted card is the one being placed.</p>
+          <p class="cause"><b>Cause → effect:</b> a sort changes the <b>order</b> of the posts, never the posts themselves. The top three of that order reach the phone.</p>
+        </div>
+      </section>
+
+      <section class="step" data-step="s4" id="s4" data-jump="4 The objective">
+        <div class="card">
+          <div class="kicker"><span class="n">4</span> Concept: power</div>
+          <h2>"Good" is a choice</h2>
+          <p>What makes a post "good"? A person decides, and writes it into the score. That goal is the feed's <a class="term" href="#kw-objective">objective</a>. Try three:</p>
+          <div class="objs" role="group" aria-label="Pick an objective to see the order change">
+            <button class="chip" data-obj="completion" aria-pressed="true">Watch to the end</button>
+            <button class="chip" data-obj="likes" aria-pressed="false">Most likes</button>
+            <button class="chip" data-obj="newest" aria-pressed="false">Newest first</button>
+          </div>
+          <p id="s4top" class="small" aria-live="polite"></p>
+          <p>Same 12 posts, a different top three each time. That is <b>power</b>: whoever sets the objective decides which clubs the whole school sees.</p>
+          <p class="cause"><b>Ask:</b> who chose this objective, and what do they gain from it?</p>
+        </div>
+      </section>
+
+      <section class="step" data-step="s5" id="s5" data-jump="5 The trap">
+        <div class="card">
+          <div class="kicker"><span class="n">5</span> The trap</div>
+          <h2>The feed feeds itself</h2>
+          <p><b class="num">240</b> students open the app each day. They always see slot 1, see slot 2 six times in ten, slot 3 about one in three, and scroll lower only 4% of the time. Each day's views go back into the history that tomorrow's ranking reads: a <a class="term" href="#kw-feedback">feedback loop</a>.</p>
+          <p>Robotics and Science are equally good: half of viewers finish each. Robotics just started ahead, in slot <b class="num" id="s5r0">3</b>, while Science started in slot <b class="num" id="s5s0">8</b>. <span id="s5day">After 7 days</span>: Robotics <b class="num" id="s5r">163</b> views, Science <b class="num" id="s5s">68</b>.</p>
+          <div class="trap"><b>Trap:</b> "the algorithm just shows what people like." It mostly shows what it showed before. Two equally good posts can end the week far apart only because one started a little ahead.</div>
+        </div>
+      </section>
+
+      <section class="step" data-step="s6" id="s6" data-jump="6 A system">
+        <div class="card">
+          <div class="kicker"><span class="n">6</span> Concept: systems</div>
+          <h2>Output becomes input</h2>
+          <p>From above, it is one loop: posts → procedure → feed → students → history → back into the procedure. Today's output is tomorrow's input.</p>
+          <p>That is a <b>system</b>: connected parts, so a small head start at one point grows on every lap. This kind of algorithm is called a <a class="term" href="#kw-recommender">recommender system</a>.</p>
+          <p class="cause"><b>Systems idea:</b> to change what a community sees, you have to change something in the loop, not just one post.</p>
+        </div>
+      </section>
+
+      <!-- See it used -->
+      <section class="step" data-step="ex1" id="ex1" data-jump="Seen: TikTok">
+        <div class="card case">
+          <div class="kicker" style="color:var(--teal-ink)">Seen in the world · 1 of 3</div>
+          <h2>How TikTok described its For You feed</h2>
+          <p>In its own 2020 explanation, TikTok said the For You feed weighs what you do, details of each video, and your device settings. Finishing a longer video counts as a strong signal. It also said it sometimes shows videos outside your interests on purpose, and it named the risk of a <a class="term" href="#kw-bubble">filter bubble</a>.</p>
+          <p class="cause"><b>Because</b> a feed that rewards finishing keeps showing what was already shown and finished, it can narrow what people see. TikTok says it mixes in videos outside your usual interests on purpose. The test slot you will try later is a simple version of that idea.</p>
+        </div>
+      </section>
+      <section class="step" data-step="ex2" id="ex2" data-jump="Seen: EU regulator">
+        <div class="card case">
+          <div class="kicker" style="color:var(--teal-ink)">Seen in the world · 2 of 3</div>
+          <h2>A regulator looks at the recommender</h2>
+          <p>On 6 February 2026 the European Commission said, in a preliminary finding (not a final decision), that TikTok's addictive design breaches the EU's Digital Services Act. The investigation is still open. It named infinite scroll, autoplay, push notifications and its highly personalised recommender system.</p>
+          <p class="cause"><b>Because</b> the ranking system is treated as one part of a design that can cause harm, a regulator can ask who chose its objective and why.</p>
+        </div>
+      </section>
+      <section class="step" data-step="ex3" id="ex3" data-jump="Seen: views are paid">
+        <div class="card case">
+          <div class="kicker" style="color:var(--teal-ink)">Seen in the world · 3 of 3</div>
+          <h2>Views turn into money</h2>
+          <p>On YouTube, creators in its Partner Program earn a share of the money from ads shown to people watching their videos, so more viewers usually means more chance to earn.</p>
+          <p class="cause"><b>Because</b> being seen turns into income, a feedback loop that favours early winners also affects who earns the most. That makes the objective a question of <b>power</b>, not only of taste.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ===================== SIMULATION: NOTICE ===================== -->
+  <div class="story stage-region">
+    <div class="col">
+      <section class="step sim-step" data-step="notice" id="notice" data-jump="Simulation: notice">
+        <div class="card sim-card">
+          <div class="kicker">Simulation · Notice what happens</div>
+          <h2 class="sim-title">Run one school week</h2>
+          <div class="prompt" id="nPrompt"></div>
+          <div class="ctl">
+            <label for="objSel">Live control: <b>what should the feed reward?</b></label>
+            <select id="objSel" class="cut-sel"></select>
+          </div>
+          <div class="readouts" id="ro1"></div>
+          <p class="because" id="bc1" aria-live="polite"></p>
+          <details class="locked-list"><summary>Locked: the app sets these</summary><div class="locks">
+            <span class="lock">12 posts + how good each really is (hidden)</span><span class="lock">240 students a day</span><span class="lock">attention: 100 / 60 / 35 / 4%</span><span class="lock">7 days</span><span class="lock">10-day filter</span>
+          </div></details>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ===================== CHECK YOURSELF ===================== -->
+  <section class="paper gate locked" data-gate="quiz" id="check" data-jump="Check yourself">
+    <div class="wrap gated">
+      <div class="section-kicker">Check yourself · from memory</div>
+      <h2>Six questions</h2>
+      <p class="lead">No peeking at the cards above. A wrong answer tells you why, and you can try again. You'll copy your answers into the Google Form at the end. Original practice material, not IB-issued.</p>
+      <div class="quiz" id="quiz"></div>
+    </div>
+    <div class="lock-msg"><span>Answer the three Notice prompts above to unlock</span></div>
+  </section>
+
+  <!-- ===================== YOUR TURN: FEED RULES EDITOR ===================== -->
+  <section class="paper apply gate locked" data-gate="apply" id="apply" data-jump="Your turn">
+    <div class="wrap gated">
+      <div class="section-kicker">Your turn · Use the real tool</div>
+      <h2>You run Bayview Today's feed</h2>
+      <p class="lead">You are on the student media team. This made-up settings screen is a simple version of the choices the people who run a feed make. Pick a goal, set the rules, then <b>Run the week</b>. Every run is saved to your portfolio.</p>
+      <div class="goals" role="group" aria-label="Pick a goal" id="goals"></div>
+      <p class="goal-text" id="goalText"></p>
+
+      <div class="bi" role="group" aria-label="Feed rules editor (demo)">
+        <div class="bi-top"><i></i><i></i><i></i><span>Bayview Today · Feed rules</span><span class="bi-demo">demo data</span></div>
+        <div class="bi-body">
+          <form class="bi-side" id="rulesForm" onsubmit="return false">
+            <div class="bi-field locked-field"><span class="bi-k">Posts</span><span class="bi-v">12 club posts · 240 students · 7 days</span></div>
+            <fieldset><legend>Reward (weights in the score)</legend>
+              <div class="wrow"><label for="wC">Watch to the end</label><input type="range" id="wC" name="completion" min="0" max="1" step="0.25" value="1"><output for="wC" id="wCo">1.00</output></div>
+              <div class="wrow"><label for="wL">Likes</label><input type="range" id="wL" name="likes" min="0" max="1" step="0.25" value="0"><output for="wL" id="wLo">0.00</output></div>
+              <div class="wrow"><label for="wF">Freshness</label><input type="range" id="wF" name="fresh" min="0" max="1" step="0.25" value="0"><output for="wF" id="wFo">0.00</output></div>
+            </fieldset>
+            <fieldset><legend>Test slot</legend>
+              <label><input type="checkbox" id="reserve" name="reserve"> Slot 3 goes to the best post that hasn't had a top-3 day yet</label>
+            </fieldset>
+            <button class="btn blue" id="runWeek" type="button">Run the week</button>
+            <p class="small" id="runNote" aria-live="polite"></p>
+          </form>
+          <div class="bi-main">
+            <div class="bi-head"><h3 id="chartTitle">Views per post in the week</h3>
+              <button class="chip" id="tableToggle" type="button" aria-pressed="false">Table view</button></div>
+            <div class="chart" id="chart"></div>
+            <div class="bi-table" id="chartTable" hidden></div>
+          </div>
+          <aside class="bi-checks" id="checks" aria-live="polite"></aside>
+        </div>
+      </div>
+    </div>
+    <div class="lock-msg"><span>Finish Check yourself to unlock</span></div>
+  </section>
+
+  <!-- ===================== PORTFOLIO + HAND-IN ===================== -->
+  <section class="paper gate locked" data-gate="handin" id="handin" data-jump="Portfolio + hand-in">
+    <div class="wrap gated">
+      <div class="section-kicker">Portfolio + hand-in</div>
+      <h2>Pick your best run for each goal</h2>
+      <p class="lead">Your runs are saved on this computer. Choose one per goal, finish the "because" sentence, then copy the summary into the Google Form. <b>The Form is your hand-in.</b></p>
+      <div class="portfolio" id="portfolio"></div>
+      <div class="handin-box">
+        <h3>Copy this into the Google Form</h3>
+        <pre id="summary" class="summary"></pre>
+        <div class="run-row">
+          <button class="btn" id="copySummary">Copy summary</button>
+          <a class="btn blue" id="formLink" target="_blank" rel="noopener">Open the Google Form ↗</a>
+        </div>
+        <p class="small" id="formNote"></p>
+      </div>
+    </div>
+    <div class="lock-msg"><span>Save a run that meets each of the three goals to unlock</span></div>
+  </section>
+
+  <!-- ===================== KEY WORDS ===================== -->
+  <section class="paper key-words" id="words" data-jump="Key words">
+    <div class="wrap">
+      <div class="section-kicker">Key words</div>
+      <h2>Words to own</h2>
+      <div class="glossary" id="glossary"></div>
+      <div class="chapnav">
+        <a class="btn ghost" href="../../../">← All lessons</a>
+        <span class="small" style="align-self:center">Sources and teacher notes: <a href="SOURCES.md">SOURCES.md</a></span>
+        <a class="btn ghost" href="#start">Back to top ↑</a>
+      </div>
+      <p class="small" style="margin-top:18px">Demo data only: Bayview Regional, its app, its 12 posts and its 240 students are made up. No real platform's rules or code are shown. Practice questions are original practice material, not IB-issued.</p>
+    </div>
+  </section>
+</main>
+
+<script type="module" src="chapter.js"></script>
+</body>
+</html>
