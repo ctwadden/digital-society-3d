@@ -41,7 +41,7 @@
     { name: 'Priya, a keen gamer', wants: 'The newest 3D games at high detail, and a few large games installed at once.', budget: 1700,
       need: { cpu: 2, ram: 2, storage: 2, gpu: 3 },
       why: { cpu: 'Games need a capable processor, but not the biggest one.', ram: 'Modern games expect 16 GB.', storage: 'Large games fill a small drive after two or three installs.', gpu: 'Drawing detailed 3D scenes many times a second is the graphics card’s job.' } },
-    { name: 'Tomas, a video editor', wants: 'Editing 4K video for his small business, with many large files kept on the machine.', budget: 1900,
+    { name: 'Tomas, a video editor', wants: 'Editing 4K (very sharp) video for his small business, with many large files kept on the machine.', budget: 1900,
       need: { cpu: 3, ram: 3, storage: 3, gpu: 2 },
       why: { cpu: 'Turning edited video into a finished file uses every core.', ram: '4K video held in memory while editing needs a great deal of it.', storage: '4K video files are huge.', gpu: 'A graphics card speeds up previews and effects.' } },
     { name: 'Bayside Accounting, a four-person office', wants: 'Large spreadsheets and several programs open all day, and years of client files stored on the machine.', budget: 700,

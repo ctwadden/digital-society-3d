@@ -28,8 +28,8 @@
 
   var PARTS = {
     source: ['High-level language', 'Written for people. It uses words and symbols close to English and maths, one line can do a lot, and the same program can be translated for different kinds of computer. Examples: Python, Java, JavaScript, C#.'],
-    compiler: ['Compiler', 'A program that translates a whole high-level program into machine code and saves the result as a file that can be run later. The programmer never has to write binary.'],
-    asm: ['Assembly language', 'A low-level language with one short word for each processor instruction. People can read it, but it is tied to one type of processor and takes many lines to do anything. It is used when code must be very fast or must control hardware directly.'],
+    compiler: ['Compiler', 'A program that translates a whole high-level program into machine code and saves the result as a file that can be run later. The programmer never has to write binary. Some languages, such as Python, usually use an <strong>interpreter</strong> instead: a program that translates the code while it runs.'],
+    asm: ['Assembly language', 'A low-level language with one short word for each processor instruction. People can read it, but it is tied to one type of processor and takes many lines to do anything. It is used when code must be very fast or must control hardware directly. In these examples, JUMP_LT means “jump if less than” and JUMP_NZ means “jump if not zero”.'],
     machine: ['Machine code', 'The only form a processor can carry out directly: instructions stored as binary numbers. It is specific to one family of processor, which is why an app built for one kind of chip will not run on another without being translated again.'],
     cpu: ['CPU', 'Fetches machine-code instructions one at a time and carries them out. It has no idea what the original program looked like.']
   };
@@ -260,14 +260,15 @@
         heading: 'Three forms of code',
         html: '<ul><li><strong>High-level languages</strong> such as Python, Java and JavaScript are written for people. They are close to English and maths, and the same program can be made to run on different computers.</li>' +
           '<li><strong>Assembly language</strong> gives each processor instruction a short name. It is readable, but long-winded and tied to one type of processor. Programmers use it when code must be extremely fast or must control hardware directly.</li>' +
-          '<li><strong>Machine code</strong> is what the processor actually carries out: instructions stored as binary, often written in hexadecimal to make it shorter for people to read. Each family of processor has its own.</li></ul>' +
+          '<li><strong>Machine code</strong> is what the processor actually carries out: instructions stored as binary, often written in hexadecimal (a number system with sixteen digits, 0 to 9 then A to F) to make it shorter for people to read. Each family of processor has its own.</li></ul>' +
           '<p>The last two are called <strong>low-level</strong> languages because they sit close to the hardware.</p>'
       },
       {
         heading: 'The translator in the middle',
         html: '<p>Writing directly in binary is slow and full of mistakes, so programmers write in a high-level language and let a <strong>compiler</strong> translate. ' +
           'The compiler reads the source code and produces a file of machine code. When you open an app, the operating system loads that file and the processor runs it.</p>' +
-          '<p>This is why an app has separate versions for different kinds of device: the source code may be the same, but it must be compiled again for each type of processor.</p>'
+          '<p>This is why an app has separate versions for different kinds of device: the source code may be the same, but it must be compiled again for each type of processor.</p>' +
+          '<p>Not every language works this way. Python and JavaScript are usually run by an <strong>interpreter</strong>, a program that translates the code while it is running. Either way, the processor only ever carries out machine code.</p>'
       },
       {
         heading: 'Why binary?',
@@ -277,7 +278,7 @@
       },
       {
         heading: 'In the real world: code you cannot read',
-        html: '<p>Most software reaches you already compiled. You can run it, but you cannot read what it does, because machine code is nearly impossible for people to follow. ' +
+        html: '<p>Most apps you install reach you already compiled. You can run them, but you cannot read what they do, because machine code is nearly impossible for people to follow. ' +
           'Open-source projects publish their source code so anyone can check it. Most commercial software does not.</p>'
       }
     ],
@@ -287,6 +288,7 @@
       ['Assembly language', 'A low-level language that uses a short name for each processor instruction.'],
       ['Machine code', 'Instructions in binary that a particular type of processor can carry out directly.'],
       ['Compiler', 'A program that translates high-level source code into machine code and saves it as a runnable file.'],
+      ['Interpreter', 'A program that translates and runs high-level code as it goes, instead of saving a separate machine-code file first.'],
       ['Source code', 'A program as the programmer wrote it, before translation.'],
       ['Bit / byte', 'A single binary digit, 0 or 1; a group of eight bits.'],
       ['Binary / hexadecimal', 'Number systems using two digits (0, 1) or sixteen (0 to 9 then A to F). Hexadecimal is a compact way to write binary.']

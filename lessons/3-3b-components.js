@@ -505,11 +505,11 @@
 
   var LAYERS = {
     hardware: ['Hardware', 'The physical parts from the first model. On its own, hardware does nothing: it needs software to tell it what to do.'],
-    os: ['Operating system', 'Software that manages the hardware, the memory and the other software, and gives you a user interface. Examples: ChromeOS, Windows, macOS, Linux, Android, iOS. It shares RAM between running programs and talks to each device through a small piece of software called a driver.'],
+    os: ['Operating system', 'Software that manages the hardware and all the other software, and gives you a user interface. It runs programs, shares out memory and processor time, manages files and controls access. It talks to each device through a small piece of software called a driver. Examples: ChromeOS, Windows, macOS, Linux, Android, iOS.'],
     utility: ['Utility software', 'Tools that analyse, configure or maintain the computer itself: antivirus, backup, file compression, disk clean-up. Some come with the operating system and some are installed separately.'],
     apps: ['Application software', 'Programs that do a job for the user: a word processor, a browser, a video editor, a game. Applications never touch the hardware directly. They ask the operating system.'],
     user: ['User and user interface', 'The interface is how a person and the device communicate. A graphical user interface (GUI) uses windows, icons and touch. A voice interface listens and speaks. A haptic interface uses touch and movement, such as vibration in a game controller.'],
-    malware: ['Malicious software (malware)', 'Software written to steal data or damage systems: viruses, worms, spyware, adware, ransomware. It usually arrives disguised as something harmless, and it runs with whatever access the user gave it.']
+    malware: ['Malicious software (malware)', 'Software written to steal data or damage systems. A virus hides in a file and spreads when the file is opened. A worm spreads by itself. Spyware watches you. Adware pushes adverts. Ransomware locks your files and demands payment. Malware usually arrives disguised as something harmless, and it runs with whatever access the user gave it.']
   };
 
   function buildLayers(stage, K) {
@@ -685,12 +685,23 @@
       {
         heading: 'Software makes the hardware useful',
         html: '<p><strong>Software</strong> is the instructions. Open <em>Software layers</em> to see how it is stacked.</p>' +
-          '<ul><li>The <strong>operating system</strong> manages hardware, memory and other software, and provides the user interface.</li>' +
+          '<ul><li>The <strong>operating system</strong> manages hardware, memory and other software, and provides the user interface. The next section explains its jobs.</li>' +
           '<li><strong>Utility software</strong> looks after the computer itself.</li>' +
           '<li><strong>Application software</strong> does the jobs people actually bought the device for.</li></ul>' +
           '<p>Software also differs in who controls it. <strong>Open-source</strong> software publishes its source code, so anyone may inspect, change and share it, usually at no cost. ' +
           '<strong>Proprietary</strong> software is owned by a company that keeps the code private and licenses the right to use it, often with paid support and updates.</p>' +
-          '<p>Not all software is written to help. <strong>Malware</strong> is designed to steal data or cause damage and usually arrives disguised as something useful.</p>'
+          '<p>Not all software is written to help. <strong>Malware</strong> is designed to steal data or cause damage and usually arrives disguised as something useful. Viruses, spyware (which watches you) and ransomware (which locks your files and demands payment) are all malware.</p>'
+      },
+      {
+        heading: 'What an operating system does',
+        html: '<p>The <strong>operating system (OS)</strong> is the software that runs the computer itself. It starts when you turn the device on, and every other program depends on it. ChromeOS, Windows, macOS, Linux, Android and iOS are all operating systems.</p>' +
+          '<ul><li><strong>It runs programs.</strong> When you open an app, the OS loads it from storage into RAM and starts it. When you close the app, the OS takes that memory back.</li>' +
+          '<li><strong>It shares memory and processor time.</strong> Many programs are open at once, but there are only a few CPU cores. The OS gives each program some RAM and switches the CPU between programs so quickly that they all seem to run together.</li>' +
+          '<li><strong>It manages files.</strong> It keeps track of where each file is stored, and lets you name, move, open and delete files in folders.</li>' +
+          '<li><strong>It controls access.</strong> It checks who is signing in. It also decides which files, settings, camera or microphone each person and app may use. These decisions are called <strong>permissions</strong>.</li></ul>' +
+          '<p>The OS also connects software to hardware. An app asks the OS to print or to play a sound, and the OS passes the request to the device through a <strong>driver</strong>, a small program that knows how to control that device.</p>' +
+          '<p><strong>Example.</strong> You open a video call on a Chromebook. ChromeOS starts the program, gives it memory and processor time, asks if it may use your camera, and saves any file you download. The video call app does not do those jobs. The OS does them for every app.</p>' +
+          '<p><strong>Why it matters:</strong> whoever controls the OS has power over the device. A school can use it to block apps, and a company that stops updating it leaves the device less secure.</p>'
       },
       {
         heading: 'In the real world: your school Chromebook',
@@ -710,7 +721,8 @@
       ['RAM (random access memory)', 'Fast, temporary memory for the programs and data in use. It is lost when power is removed (volatile).'],
       ['Secondary storage', 'Long-term, non-volatile storage for programs and files, such as an SSD or hard disk.'],
       ['Graphics processing unit (GPU)', 'A processor specialised for producing images and video.'],
-      ['Operating system', 'Software that manages hardware, memory and other software and provides a user interface.'],
+      ['Operating system', 'Software that manages hardware, memory and other software and provides a user interface. It runs programs, shares memory and processor time, manages files and controls access.'],
+      ['Driver', 'A small program that lets the operating system control one hardware device, such as a printer.'],
       ['User interface', 'The means by which a person interacts with a device: graphical, voice or haptic.'],
       ['Utility software', 'Software that analyses, configures or maintains the computer.'],
       ['Application software', 'Software that performs a task for the user.'],

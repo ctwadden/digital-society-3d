@@ -26,7 +26,7 @@
     {
       id: 'g4', name: '4th generation: microprocessors', when: 'from the early 1970s',
       tech: 'An entire processor was placed on a single chip: the microprocessor.',
-      machine: 'This made the personal computer possible, then the graphical interface, the laptop and the phone.',
+      machine: 'This made the personal computer possible, then the graphical interface (windows and icons you point at), the laptop and the phone.',
       people: 'Ordinary people owned computers for the first time. Languages such as C, Java, Python and JavaScript spread.'
     },
     {
@@ -366,7 +366,7 @@
     sections: [
       {
         heading: 'Five generations',
-        html: '<p>Historians group computers into <strong>generations</strong>, each named for the technology that did the switching: vacuum tubes, transistors, integrated circuits, microprocessors, and now parallel processing and artificial intelligence. ' +
+        html: '<p>Historians group computers into <strong>generations</strong>, each named for the technology that did the switching: vacuum tubes, transistors, integrated circuits, microprocessors, and now parallel processing (many processors working on one task at the same time) and artificial intelligence. ' +
           'The exact dates differ from book to book, so treat them as approximate.</p>' +
           '<p>Each step made computers smaller, cheaper, cooler and more reliable. More important for this course, each step changed <em>who</em> could use one: from a few governments, to large companies, to schools and offices, to individuals.</p>'
       },
@@ -379,7 +379,7 @@
       {
         heading: 'Quantum computing',
         html: '<p>Ordinary computers store <strong>bits</strong>, each 0 or 1. A quantum computer uses <strong>qubits</strong>, which can be in a <strong>superposition</strong>: a blend of 0 and 1 until measured.</p>' +
-          '<p>Linked together, qubits can represent many possibilities at once, which could make some kinds of problem far quicker to solve: simulating molecules for new batteries and medicines, optimising routes, and breaking some of today’s encryption.</p>' +
+          '<p>Linked together, qubits can represent many possibilities at once, which could make some kinds of problem far quicker to solve: simulating molecules for new batteries and medicines, optimising routes, and breaking some of today’s encryption (scrambling data so only someone with the key can read it).</p>' +
           '<p>These are mostly proposed uses. Today’s quantum machines are small, error-prone and kept in laboratories. Be careful with sources that describe the promise as if it had already arrived.</p>'
       },
       {

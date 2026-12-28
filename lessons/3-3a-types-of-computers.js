@@ -17,7 +17,7 @@
     },
     {
       id: 'phone', name: 'Smartphone (mobile device)', size: 'About 15 cm tall, fits in a pocket.',
-      what: 'A general-purpose computer with a touchscreen, cameras, location services and a mobile network connection.',
+      what: 'A general-purpose computer (one that can do many different jobs) with a touchscreen, cameras, location services and a mobile network connection.',
       trade: 'Goes everywhere and connects anywhere. Limited by battery life, screen size and less processing power than larger machines.',
       users: 'One person. For many people worldwide it is their only computer.'
     },
@@ -47,7 +47,7 @@
     },
     {
       id: 'mainframe', name: 'Mainframe', size: 'Cabinets about 2 m tall in a secure, cooled room.',
-      what: 'The largest kind of commercial server, built for huge numbers of transactions with almost no downtime: banking, airline booking, government records.',
+      what: 'The largest kind of commercial server, built for huge numbers of transactions (single recorded actions, such as one payment) with almost no downtime: banking, airline booking, government records.',
       trade: 'Extremely reliable and secure at very high volume. Very expensive, and only large organisations can run one.',
       users: 'Thousands of users and applications at the same moment.'
     }
@@ -300,7 +300,7 @@
       },
       {
         heading: 'Personal computers, from desk to wrist',
-        html: '<p>A <strong>personal computer</strong> is a general-purpose machine for one person. It began as the <strong>desktop</strong>, then shrank:</p>' +
+        html: '<p>A <strong>personal computer</strong> is a general-purpose machine for one person: it can do many different jobs, depending on the software you run. It began as the <strong>desktop</strong>, then shrank:</p>' +
           '<ul><li><strong>Laptops</strong> added a battery and folded the screen onto the keyboard.</li>' +
           '<li><strong>Tablets</strong> removed the keyboard and filled the gap between laptop and phone.</li>' +
           '<li><strong>Smartphones</strong> added a mobile connection, cameras and location services.</li>' +
@@ -311,13 +311,13 @@
       {
         heading: 'Computers that serve other computers',
         html: '<p>A <strong>server</strong> provides a service to other computers over a network. An organisation may run separate web, email, file, print and database servers. ' +
-          'A <strong>mainframe</strong> is the largest kind, used where enormous numbers of transactions must never fail, such as banking.</p>' +
+          'A <strong>mainframe</strong> is the largest kind, used where enormous numbers of transactions (single recorded actions, such as one payment or one booking) must never fail, such as banking.</p>' +
           '<p>Large collections of servers are housed in <strong>data centres</strong>. They need constant power and cooling, which is why some are built in cold places, and why their energy use is a public issue.</p>'
       },
       {
         heading: 'In the real world: what your school runs on',
         html: '<p>Your Chromebook looks like the whole computer, but most of the work happens elsewhere. Your documents are stored on servers in a data centre you will never see, ' +
-          'and the school network depends on local servers and embedded computers in every access point, projector and door lock.</p>'
+          'and the school network depends on local servers and embedded computers in every wireless access point (the box that gives out Wi-Fi), projector and door lock.</p>'
       }
     ],
     terms: [

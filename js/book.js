@@ -6,7 +6,7 @@
   'use strict';
 
   window.DSBook = {
-    version: '18',   // raise this whenever files change, so browsers reload them
+    version: '19',   // raise this whenever files change, so browsers reload them
     title: 'Digital Society in 3D',
     subtitle: 'An interactive book for IB Digital Society',
 
