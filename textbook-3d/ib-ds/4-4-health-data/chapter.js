@@ -13,7 +13,7 @@ import { renderGlossary } from '../../engine/glossary.js';
 import { initBook, unlock, initGates, teacher } from '../../engine/book.js';
 import * as H from './health.js';
 
-const FORM_URL = ''; // Chad: paste the Form's student link here after running form/Code.gs
+const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfX-xG8F4IAiTwe5ajSf9x-6cKzKPPUnNTRWXMtIc-fnny4Ww/viewform'; // Health Day 2 Form, student link
 const html = document.documentElement;
 const Q = new URLSearchParams(location.search);
 const $ = (s) => document.querySelector(s);
@@ -746,7 +746,7 @@ function renderSummary() {
 }
 function checkHandin() { if (GOALS.every((g) => snaps.some((s) => s.goal === g.id && s.met))) unlock('handin'); }
 $('#copySummary').onclick = async () => { try { await navigator.clipboard.writeText($('#summary').textContent); $('#copySummary').textContent = 'Copied ✓'; } catch { $('#copySummary').textContent = 'Select the text and copy'; } };
-if (FORM_URL) { $('#formLink').href = FORM_URL; $('#formNote').textContent = 'Paste the summary into the Form, answer the last written question, and submit.'; }
+if (FORM_URL) { $('#formLink').href = FORM_URL; $('#formNote').textContent = 'Paste the summary into page 3 of the Form. Then finish the rest of the Form and submit it.'; }
 else { $('#formLink').setAttribute('aria-disabled', 'true'); $('#formLink').classList.add('disabled'); $('#formNote').textContent = 'Your teacher will post the Google Form link in Classroom.'; }
 renderPortfolio(); checkHandin();
 if (teacher) unlock('handin');
